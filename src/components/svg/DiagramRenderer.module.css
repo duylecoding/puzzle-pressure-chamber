@@ -1,0 +1,59 @@
+.figure {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  background: var(--surface-paper-muted);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.caption {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  text-align: center;
+  font-style: italic;
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-paper-elevated);
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  border: 1px solid var(--border-card);
+  padding: 0.5rem 0.7rem;
+  text-align: center;
+}
+
+.table th {
+  background: var(--surface-paper-muted);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.cornerCell {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.monoCell {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}

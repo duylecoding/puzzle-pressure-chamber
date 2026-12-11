@@ -1,0 +1,120 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.inputRow {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-paper-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  color: var(--ink-primary);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent-ochre);
+  box-shadow: 0 0 0 2px var(--accent-ochre-soft);
+}
+
+.inputWrong {
+  border-color: var(--accent-crimson);
+  background: var(--accent-crimson-soft);
+}
+
+.checkBtn {
+  padding: 0.65rem 1.2rem;
+  border: 1px solid var(--ink-primary);
+  border-radius: var(--radius-md);
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.checkBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mcqGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mcqOption {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-paper-elevated);
+  font-size: 0.94rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mcqOption:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-paper-muted);
+}
+
+.mcqSelected {
+  border-color: var(--accent-ochre);
+  background: var(--accent-ochre-soft);
+}
+
+.mcqLetter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--surface-paper);
+}
+
+.mcqSelected .mcqLetter {
+  background: var(--accent-ochre);
+  border-color: var(--accent-ochre);
+  color: var(--ink-inverse);
+}
+
+.mcqLabel {
+  padding-top: 0.05rem;
+  line-height: 1.45;
+}
+
+.mcqActions {
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.wrongNote {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--accent-crimson);
+}

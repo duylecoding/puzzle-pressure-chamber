@@ -1,0 +1,280 @@
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--surface-paper);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.marginRule {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-ochre) 0%,
+    var(--accent-ochre) 38%,
+    var(--border-hairline) 38%,
+    var(--border-hairline) 100%
+  );
+}
+
+.face {
+  padding: 1.75rem 2rem 1.6rem;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.topic {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-ochre);
+  font-weight: 500;
+}
+
+.saveBtn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--ink-secondary);
+  border-radius: var(--radius-pill);
+  padding: 0.22rem 0.65rem;
+  font-size: 0.8rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.saveBtn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.savedActive {
+  background: var(--surface-highlight);
+  border-color: var(--accent-ochre);
+  color: var(--accent-ochre);
+}
+
+.cardTitle {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--ink-primary);
+}
+
+.prompt {
+  margin: 0;
+  font-size: 1.03rem;
+  line-height: 1.68;
+  color: var(--ink-primary);
+  white-space: pre-line;
+}
+
+.answerZone {
+  margin-top: 1.5rem;
+}
+
+.nudgeBox {
+  margin-top: 1.1rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface-highlight);
+  border-left: 3px solid var(--accent-ochre);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.nudgeLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-ochre);
+  margin-bottom: 0.25rem;
+}
+
+.nudgeText {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-primary);
+}
+
+.answerBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-paper-muted);
+  border: 1px solid var(--border-card);
+  margin-bottom: 1.35rem;
+}
+
+.answerSolved {
+  background: var(--accent-forest-soft);
+  border-color: var(--accent-forest);
+}
+
+.answerEyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.answerValue {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  line-height: 1.2;
+  color: var(--ink-primary);
+  margin-top: 0.1rem;
+}
+
+.solvedStamp {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-forest);
+  border: 1.5px solid var(--accent-forest);
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-sm);
+  transform: rotate(-2deg);
+}
+
+.section {
+  margin-bottom: 1.25rem;
+}
+
+.sectionHeading {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.bodyText {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+}
+
+.stepsList {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--ink-primary);
+}
+
+.patternBox {
+  margin: 1.3rem 0 0.4rem;
+  padding: 0.95rem 1.1rem;
+  background: var(--accent-slate-soft);
+  border-left: 3px solid var(--accent-slate);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.patternLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-slate);
+  margin-bottom: 0.25rem;
+}
+
+.patternText {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.footerRow {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.rightActions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ghostBtn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  padding: 0.45rem 0.2rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ghostBtn:hover {
+  color: var(--ink-primary);
+}
+
+.flipBtn,
+.secondaryBtn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-paper-elevated);
+  color: var(--ink-primary);
+  border-radius: var(--radius-md);
+  padding: 0.55rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.flipBtn:hover,
+.secondaryBtn:hover {
+  background: var(--surface-paper-muted);
+}
+
+.primaryBtn {
+  border: 1px solid var(--ink-primary);
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  border-radius: var(--radius-md);
+  padding: 0.55rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+@media (max-width: 560px) {
+  .face {
+    padding: 1.25rem 1.15rem 1.2rem;
+  }
+
+  .cardTitle {
+    font-size: 1.65rem;
+  }
+}
