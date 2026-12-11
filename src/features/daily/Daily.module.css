@@ -1,0 +1,100 @@
+.strip {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1.05rem;
+  background: var(--surface-paper);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.stripLeft {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.dailyLabel {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-ochre);
+  font-weight: 600;
+}
+
+.pips {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pip {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.pipOpen {
+  background: var(--surface-paper-elevated);
+  color: var(--ink-secondary);
+}
+
+.pipSolved {
+  background: var(--accent-forest);
+  border-color: var(--accent-forest);
+  color: var(--ink-inverse);
+}
+
+.pipRevealed {
+  background: var(--accent-ochre-soft);
+  border-color: var(--accent-ochre);
+  color: var(--accent-ochre);
+}
+
+.pipCurrent {
+  box-shadow: 0 0 0 2px var(--surface-paper), 0 0 0 4px var(--ink-primary);
+}
+
+.stripRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.scoreBadge {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.shareBtn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-paper-elevated);
+  color: var(--ink-primary);
+  border-radius: var(--radius-md);
+  padding: 0.38rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.sharePrimary {
+  border-color: var(--accent-forest);
+  background: var(--accent-forest);
+  color: var(--ink-inverse);
+}

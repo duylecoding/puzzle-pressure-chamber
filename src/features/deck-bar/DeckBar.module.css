@@ -66,6 +66,11 @@
   color: var(--ink-primary);
 }
 
+.dailyTab {
+  border-color: var(--accent-ochre);
+  color: var(--accent-ochre);
+}
+
 .active {
   background: var(--ink-primary);
   border-color: var(--ink-primary);

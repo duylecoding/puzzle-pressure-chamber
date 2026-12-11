@@ -11,7 +11,7 @@ interface FlashcardProps {
   onToggleSaved: () => void;
   onCopyCardLink: () => void;
   linkCopied: boolean;
-  onFlipReveal: () => void;
+  onFlipReveal: (solved: boolean) => void;
   onNextCard: () => void;
   onFreshVariation?: () => void;
 }
@@ -45,7 +45,7 @@ export function Flashcard({
       setSolved(true);
       setFeedback('idle');
       setFlipped(true);
-      onFlipReveal();
+      onFlipReveal(true);
     } else {
       setFeedback('wrong');
     }
@@ -53,7 +53,7 @@ export function Flashcard({
 
   const handleFlip = () => {
     setFlipped(true);
-    onFlipReveal();
+    onFlipReveal(false);
   };
 
   return (

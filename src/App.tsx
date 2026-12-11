@@ -4,13 +4,21 @@ import {
   generateFreshVariation,
   resolveCardById,
 } from './content/deckCatalog';
+import {
+  buildDailySet,
+  formatDailyShareText,
+  getLocalDateKey,
+} from './core/dailyChallenge';
 import { randomSeed } from './core/rng';
 import type { PuzzleCard } from './core/types';
 import {
   buildCardShareUrl,
+  buildDailyShareUrl,
   buildSetShareUrl,
   parseUrlState,
 } from './core/urlSeed';
+import { DailyStrip } from './features/daily/DailyStrip';
+import { useDailyStore } from './features/daily/useDailyStore';
 import { DeckBar, type DeckFilter } from './features/deck-bar/DeckBar';
 import { Flashcard } from './features/flashcard/Flashcard';
 import { useReviewStore } from './features/review-store/useReviewStore';
@@ -22,12 +30,24 @@ interface InitialSession {
   deck: PuzzleCard[];
   filter: DeckFilter;
   index: number;
+  dailyDateKey: string;
 }
 
 function initSession(): InitialSession {
   const parsed = parseUrlState(window.location.search);
   const deckSeed = parsed.seed ?? randomSeed();
   const baseDeck = buildInitialDeck(deckSeed);
+  const dailyDateKey = parsed.dailyDate ?? getLocalDateKey();
+
+  if (parsed.dailyDate) {
+    return {
+      deckSeed,
+      deck: baseDeck,
+      filter: 'daily',
+      index: 0,
+      dailyDateKey,
+    };
+  }
 
   if (parsed.cardId) {
     const resolved = resolveCardById(parsed.cardId);
@@ -39,6 +59,7 @@ function initSession(): InitialSession {
           deck: baseDeck,
           filter: 'all',
           index: existingIdx,
+          dailyDateKey,
         };
       }
       return {
@@ -46,6 +67,7 @@ function initSession(): InitialSession {
         deck: [resolved, ...baseDeck],
         filter: 'all',
         index: 0,
+        dailyDateKey,
       };
     }
   }
@@ -55,6 +77,7 @@ function initSession(): InitialSession {
     deck: baseDeck,
     filter: parsed.deck ?? 'all',
     index: 0,
+    dailyDateKey,
   };
 }
 
@@ -75,16 +98,28 @@ export function App() {
   const [showScrap, setShowScrap] = useState(true);
   const [cardLinkCopied, setCardLinkCopied] = useState(false);
   const [setLinkCopied, setSetLinkCopied] = useState(false);
+  const [dailyCopied, setDailyCopied] = useState(false);
+
   const { savedIds, toggleSaved, markSeen, isSaved } = useReviewStore();
+  const dailyCards = useMemo(() => buildDailySet(initial.dailyDateKey), [initial.dailyDateKey]);
+  const {
+    statuses: dailyStatuses,
+    solvedCount: dailySolvedCount,
+    completedCount: dailyCompletedCount,
+    isComplete: dailyComplete,
+    recordOutcome: recordDailyOutcome,
+  } = useDailyStore(initial.dailyDateKey);
 
   const visibleCards = useMemo(() => {
+    if (filter === 'daily') return dailyCards;
     if (filter === 'all') return deck;
     if (filter === 'saved') return deck.filter((c) => savedIds.includes(c.id));
     return deck.filter((c) => c.deck === filter);
-  }, [deck, filter, savedIds]);
+  }, [dailyCards, deck, filter, savedIds]);
 
   const safeIndex = visibleCards.length > 0 ? index % visibleCards.length : 0;
   const currentCard = visibleCards[safeIndex];
+  const isDaily = filter === 'daily';
 
   const handleSelectFilter = (nextFilter: DeckFilter) => {
     setFilter(nextFilter);
@@ -112,10 +147,18 @@ export function App() {
   };
 
   const handleFreshVariation = () => {
-    if (!currentCard) return;
+    if (!currentCard || isDaily) return;
     const fresh = generateFreshVariation(currentCard);
     if (!fresh) return;
     setDeck((prev) => prev.map((c) => (c.id === currentCard.id ? fresh : c)));
+  };
+
+  const handleFlipReveal = (solved: boolean) => {
+    if (!currentCard) return;
+    markSeen(currentCard.id);
+    if (isDaily) {
+      recordDailyOutcome(safeIndex, solved ? 'solved' : 'revealed');
+    }
   };
 
   const handleCopyCardLink = () => {
@@ -140,9 +183,22 @@ export function App() {
     window.setTimeout(() => setSetLinkCopied(false), 1600);
   };
 
+  const handleShareDaily = () => {
+    const shareUrl = buildDailyShareUrl(
+      `${window.location.origin}${window.location.pathname}`,
+      initial.dailyDateKey,
+    );
+    const text = formatDailyShareText(initial.dailyDateKey, dailyStatuses, shareUrl);
+    void copyText(text);
+    setDailyCopied(true);
+    window.setTimeout(() => setDailyCopied(false), 1800);
+  };
+
   const cardPosition =
     visibleCards.length > 0
-      ? `Card ${safeIndex + 1} of ${visibleCards.length}`
+      ? isDaily
+        ? `Daily ${safeIndex + 1} of ${visibleCards.length}`
+        : `Card ${safeIndex + 1} of ${visibleCards.length}`
       : '0 cards';
 
   return (
@@ -151,6 +207,8 @@ export function App() {
         activeFilter={filter}
         onSelectFilter={handleSelectFilter}
         savedCount={savedIds.length}
+        dailySolvedCount={dailySolvedCount}
+        dailyCompletedCount={dailyCompletedCount}
         cardPosition={cardPosition}
       />
 
@@ -158,16 +216,29 @@ export function App() {
         {currentCard ? (
           <div className={`${styles.desk} ${showScrap ? styles.deskWithScrap : ''}`}>
             <div className={styles.cardColumn}>
+              {isDaily && (
+                <DailyStrip
+                  dateKey={initial.dailyDateKey}
+                  statuses={dailyStatuses}
+                  activeIndex={safeIndex}
+                  solvedCount={dailySolvedCount}
+                  isComplete={dailyComplete}
+                  onSelectSlot={setIndex}
+                  onShareScore={handleShareDaily}
+                  copied={dailyCopied}
+                />
+              )}
+
               <Flashcard
                 card={currentCard}
                 saved={isSaved(currentCard.id)}
                 onToggleSaved={() => toggleSaved(currentCard.id)}
                 onCopyCardLink={handleCopyCardLink}
                 linkCopied={cardLinkCopied}
-                onFlipReveal={() => markSeen(currentCard.id)}
+                onFlipReveal={handleFlipReveal}
                 onNextCard={handleNext}
                 onFreshVariation={
-                  currentCard.generatorId ? handleFreshVariation : undefined
+                  !isDaily && currentCard.generatorId ? handleFreshVariation : undefined
                 }
               />
 
@@ -181,21 +252,25 @@ export function App() {
                   ← Previous
                 </button>
                 <div className={styles.centerControls}>
-                  <button
-                    type="button"
-                    className={styles.controlBtn}
-                    onClick={handleShuffle}
-                  >
-                    Shuffle Deck
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.controlBtn}
-                    onClick={handleCopySetLink}
-                    title={`Copy shareable link for seeded set #${deckSeed}`}
-                  >
-                    {setLinkCopied ? 'Set Link Copied!' : `Share Set #${deckSeed}`}
-                  </button>
+                  {!isDaily && (
+                    <>
+                      <button
+                        type="button"
+                        className={styles.controlBtn}
+                        onClick={handleShuffle}
+                      >
+                        Shuffle Deck
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.controlBtn}
+                        onClick={handleCopySetLink}
+                        title={`Copy shareable link for seeded set #${deckSeed}`}
+                      >
+                        {setLinkCopied ? 'Set Link Copied!' : `Share Set #${deckSeed}`}
+                      </button>
+                    </>
+                  )}
                   <button
                     type="button"
                     className={styles.controlBtn}

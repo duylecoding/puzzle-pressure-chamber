@@ -3,17 +3,19 @@ import { buildInitialDeck, resolveCardById } from '../content/deckCatalog';
 import { buildCardShareUrl, buildSetShareUrl, parseUrlState } from './urlSeed';
 
 describe('urlSeed', () => {
-  it('parses seed, deck, and card params cleanly', () => {
-    expect(parseUrlState('?seed=482913&deck=geometry&card=geo-03')).toEqual({
+  it('parses seed, deck, card, and daily params cleanly', () => {
+    expect(parseUrlState('?seed=482913&deck=geometry&card=geo-03&daily=2026-12-11')).toEqual({
       seed: 482913,
       deck: 'geometry',
       cardId: 'geo-03',
+      dailyDate: '2026-12-11',
     });
 
-    expect(parseUrlState('?seed=notanumber&deck=bogus')).toEqual({
+    expect(parseUrlState('?seed=notanumber&deck=bogus&daily=invalid')).toEqual({
       seed: null,
       deck: null,
       cardId: null,
+      dailyDate: null,
     });
   });
 

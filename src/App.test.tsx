@@ -56,4 +56,18 @@ describe('Puzzle Pressure Chamber App', () => {
     await user.click(screen.getByRole('button', { name: /saved \(1\)/i }));
     expect(screen.getByText('Card 1 of 1')).toBeInTheDocument();
   });
+
+  it('loads the Daily 5 challenge via ?daily= URL and tracks per-problem status', async () => {
+    window.history.replaceState({}, '', '/?daily=2026-12-11');
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(screen.getByText('Daily 5 · 2026-12-11')).toBeInTheDocument();
+    expect(screen.getByText('Score: 0/5')).toBeInTheDocument();
+
+    // Flipping card 1 without solving marks slot 1 as revealed
+    await user.click(screen.getByRole('button', { name: /flip card/i }));
+    expect(screen.getByRole('tab', { name: 'Problem 1: revealed' })).toBeInTheDocument();
+    expect(screen.getByText('Score: 0/5')).toBeInTheDocument();
+  });
 });

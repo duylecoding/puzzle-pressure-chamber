@@ -1,12 +1,14 @@
 import { DECKS, type DeckId } from '../../core/types';
 import styles from './DeckBar.module.css';
 
-export type DeckFilter = 'all' | 'saved' | DeckId;
+export type DeckFilter = 'all' | 'daily' | 'saved' | DeckId;
 
 interface DeckBarProps {
   activeFilter: DeckFilter;
   onSelectFilter: (filter: DeckFilter) => void;
   savedCount: number;
+  dailySolvedCount: number;
+  dailyCompletedCount: number;
   cardPosition: string;
 }
 
@@ -14,8 +16,17 @@ export function DeckBar({
   activeFilter,
   onSelectFilter,
   savedCount,
+  dailySolvedCount,
+  dailyCompletedCount,
   cardPosition,
 }: DeckBarProps) {
+  const dailyBadge =
+    dailyCompletedCount === 5
+      ? ` (${dailySolvedCount}/5)`
+      : dailyCompletedCount > 0
+        ? ` (${dailyCompletedCount}/5)`
+        : '';
+
   return (
     <header className={styles.header}>
       <div className={styles.topRow}>
@@ -31,6 +42,14 @@ export function DeckBar({
       </div>
 
       <nav className={styles.nav} aria-label="Puzzle decks">
+        <button
+          type="button"
+          className={`${styles.tab} ${styles.dailyTab} ${activeFilter === 'daily' ? styles.active : ''}`}
+          onClick={() => onSelectFilter('daily')}
+        >
+          Daily 5{dailyBadge}
+        </button>
+
         <button
           type="button"
           className={`${styles.tab} ${activeFilter === 'all' ? styles.active : ''}`}

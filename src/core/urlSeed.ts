@@ -1,9 +1,11 @@
+import { isValidDateKey } from './dailyChallenge';
 import type { DeckId } from './types';
 
-export type UrlDeckFilter = 'all' | 'saved' | DeckId;
+export type UrlDeckFilter = 'all' | 'daily' | 'saved' | DeckId;
 
 const VALID_DECKS = new Set<UrlDeckFilter>([
   'all',
+  'daily',
   'saved',
   'strategy',
   'combinatorics',
@@ -15,6 +17,7 @@ export interface ParsedUrlState {
   seed: number | null;
   deck: UrlDeckFilter | null;
   cardId: string | null;
+  dailyDate: string | null;
 }
 
 export function parseUrlState(search: string): ParsedUrlState {
@@ -27,11 +30,22 @@ export function parseUrlState(search: string): ParsedUrlState {
 
   const rawCard = params.get('card')?.trim() || null;
 
+  const rawDaily = params.get('daily')?.trim() || null;
+  const dailyDate = rawDaily && isValidDateKey(rawDaily) ? rawDaily : null;
+
   return {
     seed: parsedSeed !== null && Number.isSafeInteger(parsedSeed) && parsedSeed > 0 ? parsedSeed : null,
     deck,
     cardId: rawCard,
+    dailyDate,
   };
+}
+
+export function buildDailyShareUrl(originAndPath: string, dateKey: string): string {
+  const url = new URL(originAndPath);
+  url.search = '';
+  url.searchParams.set('daily', dateKey);
+  return url.toString();
 }
 
 export function buildCardShareUrl(originAndPath: string, cardId: string): string {
