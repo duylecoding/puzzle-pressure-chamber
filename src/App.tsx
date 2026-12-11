@@ -3,8 +3,8 @@ import { buildInitialDeck, generateFreshVariation } from './content/deckCatalog'
 import type { PuzzleCard } from './core/types';
 import { DeckBar, type DeckFilter } from './features/deck-bar/DeckBar';
 import { Flashcard } from './features/flashcard/Flashcard';
-import { ScratchpadDrawer } from './features/flashcard/ScratchpadDrawer';
 import { useReviewStore } from './features/review-store/useReviewStore';
+import { Scratchpad } from './features/scratchpad/Scratchpad';
 import styles from './App.module.css';
 
 function shuffleList<T>(items: T[]): T[] {
@@ -20,6 +20,7 @@ export function App() {
   const [deck, setDeck] = useState<PuzzleCard[]>(() => buildInitialDeck());
   const [filter, setFilter] = useState<DeckFilter>('all');
   const [index, setIndex] = useState(0);
+  const [showScrap, setShowScrap] = useState(true);
   const { savedIds, toggleSaved, markSeen, isSaved } = useReviewStore();
 
   const visibleCards = useMemo(() => {
@@ -74,46 +75,61 @@ export function App() {
 
       <main className={styles.main}>
         {currentCard ? (
-          <>
-            <Flashcard
-              card={currentCard}
-              saved={isSaved(currentCard.id)}
-              onToggleSaved={() => toggleSaved(currentCard.id)}
-              onFlipReveal={() => markSeen(currentCard.id)}
-              onNextCard={handleNext}
-              onFreshVariation={
-                currentCard.generatorId ? handleFreshVariation : undefined
-              }
-            />
+          <div className={`${styles.desk} ${showScrap ? styles.deskWithScrap : ''}`}>
+            <div className={styles.cardColumn}>
+              <Flashcard
+                card={currentCard}
+                saved={isSaved(currentCard.id)}
+                onToggleSaved={() => toggleSaved(currentCard.id)}
+                onFlipReveal={() => markSeen(currentCard.id)}
+                onNextCard={handleNext}
+                onFreshVariation={
+                  currentCard.generatorId ? handleFreshVariation : undefined
+                }
+              />
 
-            <div className={styles.deckControls}>
-              <button
-                type="button"
-                className={styles.controlBtn}
-                onClick={handlePrev}
-                disabled={visibleCards.length <= 1}
-              >
-                ← Previous
-              </button>
-              <button
-                type="button"
-                className={styles.controlBtn}
-                onClick={handleShuffle}
-              >
-                Shuffle Deck
-              </button>
-              <button
-                type="button"
-                className={styles.controlBtn}
-                onClick={handleNext}
-                disabled={visibleCards.length <= 1}
-              >
-                Next →
-              </button>
+              <div className={styles.deckControls}>
+                <button
+                  type="button"
+                  className={styles.controlBtn}
+                  onClick={handlePrev}
+                  disabled={visibleCards.length <= 1}
+                >
+                  ← Previous
+                </button>
+                <div className={styles.centerControls}>
+                  <button
+                    type="button"
+                    className={styles.controlBtn}
+                    onClick={handleShuffle}
+                  >
+                    Shuffle Deck
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.controlBtn}
+                    onClick={() => setShowScrap((prev) => !prev)}
+                  >
+                    {showScrap ? 'Hide Scrap Paper' : 'Show Scrap Paper'}
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  className={styles.controlBtn}
+                  onClick={handleNext}
+                  disabled={visibleCards.length <= 1}
+                >
+                  Next →
+                </button>
+              </div>
             </div>
 
-            <ScratchpadDrawer />
-          </>
+            {showScrap && (
+              <div className={styles.scrapColumn}>
+                <Scratchpad cardId={currentCard.id} />
+              </div>
+            )}
+          </div>
         ) : (
           <section className={styles.emptyState}>
             <h2 className={styles.emptyTitle}>No saved cards yet</h2>
