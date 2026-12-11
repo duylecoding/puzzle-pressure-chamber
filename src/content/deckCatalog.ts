@@ -1,13 +1,13 @@
 import { randomSeed } from '../core/rng';
 import type { DeckId, PuzzleCard } from '../core/types';
 import { combinatoricsCards } from './curated/combinatoricsMath';
-import { devilsPlanCards } from './curated/devilsPlanStrategy';
+import { gameStrategyCards } from './curated/gameStrategy';
 import { geometryCards } from './curated/geometrySpatial';
 import { wordLogicCards } from './curated/wordLogic';
 import { ALL_GENERATORS, GENERATOR_BY_ID } from './generators/registry';
 
 export const CURATED_CARDS: PuzzleCard[] = [
-  ...devilsPlanCards,
+  ...gameStrategyCards,
   ...combinatoricsCards,
   ...geometryCards,
   ...wordLogicCards,
@@ -18,7 +18,7 @@ export const CURATED_CARDS: PuzzleCard[] = [
  */
 export function buildInitialDeck(): PuzzleCard[] {
   const buckets: Record<DeckId, PuzzleCard[]> = {
-    'devils-plan': [...devilsPlanCards],
+    strategy: [...gameStrategyCards],
     combinatorics: [...combinatoricsCards],
     geometry: [...geometryCards],
     'word-logic': [...wordLogicCards],
@@ -29,7 +29,7 @@ export function buildInitialDeck(): PuzzleCard[] {
     buckets[gen.deck].push(gen.generate(420100 + idx * 137));
   }
 
-  const deckOrder: DeckId[] = ['devils-plan', 'combinatorics', 'geometry', 'word-logic'];
+  const deckOrder: DeckId[] = ['strategy', 'combinatorics', 'geometry', 'word-logic'];
   const maxLen = Math.max(...deckOrder.map((d) => buckets[d].length));
   const interleaved: PuzzleCard[] = [];
 

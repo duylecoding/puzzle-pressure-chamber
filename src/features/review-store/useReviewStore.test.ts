@@ -10,22 +10,22 @@ describe('useReviewStore', () => {
   it('toggles saved cards and persists to localStorage', () => {
     const { result } = renderHook(() => useReviewStore());
 
-    expect(result.current.isSaved('dp-01')).toBe(false);
+    expect(result.current.isSaved('st-01')).toBe(false);
 
     act(() => {
-      result.current.toggleSaved('dp-01');
+      result.current.toggleSaved('st-01');
     });
 
-    expect(result.current.isSaved('dp-01')).toBe(true);
-    expect(result.current.savedIds).toEqual(['dp-01']);
+    expect(result.current.isSaved('st-01')).toBe(true);
+    expect(result.current.savedIds).toEqual(['st-01']);
 
     const { result: reloaded } = renderHook(() => useReviewStore());
-    expect(reloaded.current.isSaved('dp-01')).toBe(true);
+    expect(reloaded.current.isSaved('st-01')).toBe(true);
 
     act(() => {
-      reloaded.current.toggleSaved('dp-01');
+      reloaded.current.toggleSaved('st-01');
     });
-    expect(reloaded.current.isSaved('dp-01')).toBe(false);
+    expect(reloaded.current.isSaved('st-01')).toBe(false);
   });
 
   it('tracks seen cards without duplicates', () => {

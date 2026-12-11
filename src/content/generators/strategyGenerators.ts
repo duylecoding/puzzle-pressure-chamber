@@ -24,11 +24,11 @@ function generateSplitPotEquity(seed: number): PuzzleCard {
 
   return {
     id: `gen:split-pot-equity:${seed}`,
-    deck: 'devils-plan',
+    deck: 'strategy',
     source: 'generated',
     generatorId: 'split-pot-equity',
     seed,
-    topic: "Devil's Plan · Split-Pot Odds",
+    topic: 'Split-Pot Equity',
     title: 'Split-Pot Breakeven',
     prompt: `In a split-pot showdown (50% HIGH, 50% LOW), the pot holds ${pot} chips and your opponent bets ${bet} chips. Your opponent has an unbeatable lock on HIGH, so you are only contesting the LOW half of the final pot. What is the minimum probability (simplified fraction) your LOW must win for calling ${bet} chips to have EV ≥ 0?`,
     answer: { kind: 'fraction', numerator: num, denominator: den },
@@ -56,24 +56,24 @@ function generateNashBluff(seed: number): PuzzleCard {
 
   return {
     id: `gen:nash-bluff:${seed}`,
-    deck: 'devils-plan',
+    deck: 'strategy',
     source: 'generated',
     generatorId: 'nash-bluff',
     seed,
-    topic: "Devil's Plan · Nash Bluffing",
+    topic: 'Nash Equilibrium Bluffing',
     title: 'The Indifference Bluff',
-    prompt: `The pot holds ${pot} Pieces. The Bettor holds a Winner (1/2) or a Bluff-candidate (1/2), always bets ${bet} Pieces with a Winner, and bluffs ${bet} Pieces with fraction b of their Bluff-candidates. Facing the ${bet}-Piece bet, you can Call or Fold (net 0). What bluff fraction b (simplified fraction) makes you indifferent between Calling and Folding?`,
+    prompt: `The pot holds ${pot} chips. The Bettor holds a Winner (1/2) or a Bluff-candidate (1/2), always bets ${bet} chips with a Winner, and bluffs ${bet} chips with fraction b of their Bluff-candidates. Facing the ${bet}-chip bet, you can Call or Fold (net 0). What bluff fraction b (simplified fraction) makes you indifferent between Calling and Folding?`,
     diagram: {
       kind: 'payoff-matrix',
       rowPlayer: 'Defender',
-      colPlayer: `Bettor (${bet}-Piece Bet)`,
+      colPlayer: `Bettor (${bet}-Chip Bet)`,
       rowLabels: [`Call ${bet}`, 'Fold'],
       colLabels: ['Winner (1/2)', 'Bluff (b/2)'],
       cells: [
         [`−${bet}`, `+${winPayoff}`],
         ['0', '0'],
       ],
-      caption: `Defender’s net payoff facing a ${bet}-Piece bet into a ${pot}-Piece pot.`,
+      caption: `Defender’s net payoff facing a ${bet}-chip bet into a ${pot}-chip pot.`,
     },
     answer: { kind: 'fraction', numerator: num, denominator: den },
     howToStart: `Calling loses ${bet} against a Winner and wins ${pot} + ${bet} = ${winPayoff} against a Bluff. Set Call EV equal to 0.`,
@@ -91,14 +91,14 @@ function generateNashBluff(seed: number): PuzzleCard {
 export const strategyGenerators: GeneratorEntry[] = [
   {
     id: 'split-pot-equity',
-    deck: 'devils-plan',
-    topic: "Devil's Plan · Split-Pot Odds",
+    deck: 'strategy',
+    topic: 'Split-Pot Equity',
     generate: generateSplitPotEquity,
   },
   {
     id: 'nash-bluff',
-    deck: 'devils-plan',
-    topic: "Devil's Plan · Nash Bluffing",
+    deck: 'strategy',
+    topic: 'Nash Equilibrium Bluffing',
     generate: generateNashBluff,
   },
 ];

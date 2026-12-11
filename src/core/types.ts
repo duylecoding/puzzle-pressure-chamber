@@ -1,4 +1,4 @@
-export type DeckId = 'devils-plan' | 'combinatorics' | 'geometry' | 'word-logic';
+export type DeckId = 'strategy' | 'combinatorics' | 'geometry' | 'word-logic';
 
 export interface DeckMeta {
   id: DeckId;
@@ -9,10 +9,10 @@ export interface DeckMeta {
 
 export const DECKS: DeckMeta[] = [
   {
-    id: 'devils-plan',
-    label: "Devil's Plan & Strategy",
-    shortLabel: "Devil's Plan",
-    description: 'Game-show mechanics, backward induction, parity, and optimal play.',
+    id: 'strategy',
+    label: 'Game Theory & Strategy',
+    shortLabel: 'Strategy',
+    description: 'Board-game tactics, backward induction, parity, auctions, and optimal play.',
   },
   {
     id: 'combinatorics',
