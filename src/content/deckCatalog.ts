@@ -1,5 +1,5 @@
-import { randomSeed } from '../core/rng';
-import type { DeckId, PuzzleCard } from '../core/types';
+import { createRng, randomSeed } from '../core/rng';
+import type { PuzzleCard } from '../core/types';
 import { combinatoricsCards } from './curated/combinatoricsMath';
 import { gameStrategyCards } from './curated/gameStrategy';
 import { geometryCards } from './curated/geometrySpatial';
@@ -13,34 +13,36 @@ export const CURATED_CARDS: PuzzleCard[] = [
   ...wordLogicCards,
 ];
 
+const CURATED_BY_ID: Record<string, PuzzleCard> = Object.fromEntries(
+  CURATED_CARDS.map((card) => [card.id, card]),
+);
+
 /**
- * Interleave cards across all 4 decks so "All Cards" feels like a rich, varied trivia deck.
+ * Builds a deterministically shuffled deck from a seed, giving every procedural
+ * generator a fresh seed derived from the deck seed.
  */
-export function buildInitialDeck(): PuzzleCard[] {
-  const buckets: Record<DeckId, PuzzleCard[]> = {
-    strategy: [...gameStrategyCards],
-    combinatorics: [...combinatoricsCards],
-    geometry: [...geometryCards],
-    'word-logic': [...wordLogicCards],
-  };
+export function buildInitialDeck(deckSeed: number = randomSeed()): PuzzleCard[] {
+  const rng = createRng(deckSeed);
+  const generatedCards = ALL_GENERATORS.map((gen) => gen.generate(rng.int(100_000, 999_999)));
+  return rng.shuffle([...CURATED_CARDS, ...generatedCards]);
+}
 
-  // Append one seeded procedural card per generator into its corresponding deck
-  for (const [idx, gen] of ALL_GENERATORS.entries()) {
-    buckets[gen.deck].push(gen.generate(420100 + idx * 137));
-  }
+/**
+ * Resolves either a curated card ID (e.g. "geo-03") or a seeded procedural card ID
+ * (e.g. "gen:unique-nim:771234") for direct URL links.
+ */
+export function resolveCardById(cardId: string): PuzzleCard | null {
+  if (CURATED_BY_ID[cardId]) return CURATED_BY_ID[cardId];
 
-  const deckOrder: DeckId[] = ['strategy', 'combinatorics', 'geometry', 'word-logic'];
-  const maxLen = Math.max(...deckOrder.map((d) => buckets[d].length));
-  const interleaved: PuzzleCard[] = [];
+  const genMatch = cardId.match(/^gen:([a-z0-9-]+):(\d+)$/);
+  if (!genMatch) return null;
 
-  for (let i = 0; i < maxLen; i += 1) {
-    for (const d of deckOrder) {
-      const card = buckets[d][i];
-      if (card) interleaved.push(card);
-    }
-  }
+  const [, generatorId, rawSeed] = genMatch;
+  const entry = GENERATOR_BY_ID[generatorId];
+  const seed = Number(rawSeed);
+  if (!entry || !Number.isSafeInteger(seed) || seed <= 0) return null;
 
-  return interleaved;
+  return entry.generate(seed);
 }
 
 export function generateFreshVariation(card: PuzzleCard): PuzzleCard | null {

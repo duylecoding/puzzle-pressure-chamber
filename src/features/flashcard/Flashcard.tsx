@@ -9,6 +9,8 @@ interface FlashcardProps {
   card: PuzzleCard;
   saved: boolean;
   onToggleSaved: () => void;
+  onCopyCardLink: () => void;
+  linkCopied: boolean;
   onFlipReveal: () => void;
   onNextCard: () => void;
   onFreshVariation?: () => void;
@@ -18,6 +20,8 @@ export function Flashcard({
   card,
   saved,
   onToggleSaved,
+  onCopyCardLink,
+  linkCopied,
   onFlipReveal,
   onNextCard,
   onFreshVariation,
@@ -61,6 +65,8 @@ export function Flashcard({
           solved={solved}
           saved={saved}
           onToggleSaved={onToggleSaved}
+          onCopyCardLink={onCopyCardLink}
+          linkCopied={linkCopied}
           onFlipBack={() => setFlipped(false)}
           onNextCard={onNextCard}
           onFreshVariation={onFreshVariation}
@@ -80,6 +86,8 @@ export function Flashcard({
           onFlip={handleFlip}
           saved={saved}
           onToggleSaved={onToggleSaved}
+          onCopyCardLink={onCopyCardLink}
+          linkCopied={linkCopied}
         />
       )}
     </article>

@@ -6,16 +6,15 @@ import { App } from './App';
 describe('Puzzle Pressure Chamber App', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    window.history.replaceState({}, '', '/');
   });
 
-  it('renders the flashcard deck, reveals thinking nudge, checks answers, and flips to teaching back', async () => {
+  it('loads a specific card via ?card= URL, reveals nudge, checks answers, and flips to teaching back', async () => {
+    window.history.replaceState({}, '', '/?card=cm-01');
     const user = userEvent.setup();
     render(<App />);
 
     expect(screen.getByRole('heading', { name: /puzzle pressure chamber/i })).toBeInTheDocument();
-
-    // Switch to Counting deck where the first card is open-form ("The Arcane Draft", answer 100)
-    await user.click(screen.getByRole('button', { name: 'Counting' }));
     expect(screen.getByRole('heading', { name: 'The Arcane Draft' })).toBeInTheDocument();
 
     // Open the "How to start" thinking nudge
@@ -38,9 +37,18 @@ describe('Puzzle Pressure Chamber App', () => {
     expect(screen.getByText(/pattern to remember/i)).toBeInTheDocument();
   });
 
-  it('saves cards and filters to the Saved pile', async () => {
+  it('loads a seeded procedural card directly via ?card=gen:... URL', () => {
+    window.history.replaceState({}, '', '/?card=gen:unique-nim:771234');
+    render(<App />);
+    expect(screen.getByRole('heading', { name: 'Unique-Move Nim' })).toBeInTheDocument();
+  });
+
+  it('reproduces the exact deck seed from ?seed= URL and saves cards to the Saved pile', async () => {
+    window.history.replaceState({}, '', '/?seed=482913');
     const user = userEvent.setup();
     render(<App />);
+
+    expect(screen.getByRole('button', { name: 'Share Set #482913' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: '☆ Save' }));
     expect(screen.getByRole('button', { name: /saved \(1\)/i })).toBeInTheDocument();

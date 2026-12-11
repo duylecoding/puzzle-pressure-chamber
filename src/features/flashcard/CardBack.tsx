@@ -7,6 +7,8 @@ interface CardBackProps {
   solved: boolean;
   saved: boolean;
   onToggleSaved: () => void;
+  onCopyCardLink: () => void;
+  linkCopied: boolean;
   onFlipBack: () => void;
   onNextCard: () => void;
   onFreshVariation?: () => void;
@@ -17,6 +19,8 @@ export function CardBack({
   solved,
   saved,
   onToggleSaved,
+  onCopyCardLink,
+  linkCopied,
   onFlipBack,
   onNextCard,
   onFreshVariation,
@@ -27,14 +31,19 @@ export function CardBack({
     <div className={styles.face}>
       <div className={styles.cardMeta}>
         <span className={styles.topic}>{card.topic} · Solution</span>
-        <button
-          type="button"
-          className={`${styles.saveBtn} ${saved ? styles.savedActive : ''}`}
-          onClick={onToggleSaved}
-          aria-pressed={saved}
-        >
-          {saved ? '★ Saved' : '☆ Save'}
-        </button>
+        <div className={styles.metaActions}>
+          <button type="button" className={styles.saveBtn} onClick={onCopyCardLink}>
+            {linkCopied ? 'Copied!' : 'Copy Link'}
+          </button>
+          <button
+            type="button"
+            className={`${styles.saveBtn} ${saved ? styles.savedActive : ''}`}
+            onClick={onToggleSaved}
+            aria-pressed={saved}
+          >
+            {saved ? '★ Saved' : '☆ Save'}
+          </button>
+        </div>
       </div>
 
       <div className={`${styles.answerBanner} ${solved ? styles.answerSolved : ''}`}>

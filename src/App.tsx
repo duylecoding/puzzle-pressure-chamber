@@ -1,26 +1,80 @@
 import { useMemo, useState } from 'react';
-import { buildInitialDeck, generateFreshVariation } from './content/deckCatalog';
+import {
+  buildInitialDeck,
+  generateFreshVariation,
+  resolveCardById,
+} from './content/deckCatalog';
+import { randomSeed } from './core/rng';
 import type { PuzzleCard } from './core/types';
+import {
+  buildCardShareUrl,
+  buildSetShareUrl,
+  parseUrlState,
+} from './core/urlSeed';
 import { DeckBar, type DeckFilter } from './features/deck-bar/DeckBar';
 import { Flashcard } from './features/flashcard/Flashcard';
 import { useReviewStore } from './features/review-store/useReviewStore';
 import { Scratchpad } from './features/scratchpad/Scratchpad';
 import styles from './App.module.css';
 
-function shuffleList<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+interface InitialSession {
+  deckSeed: number;
+  deck: PuzzleCard[];
+  filter: DeckFilter;
+  index: number;
+}
+
+function initSession(): InitialSession {
+  const parsed = parseUrlState(window.location.search);
+  const deckSeed = parsed.seed ?? randomSeed();
+  const baseDeck = buildInitialDeck(deckSeed);
+
+  if (parsed.cardId) {
+    const resolved = resolveCardById(parsed.cardId);
+    if (resolved) {
+      const existingIdx = baseDeck.findIndex((c) => c.id === resolved.id);
+      if (existingIdx >= 0) {
+        return {
+          deckSeed,
+          deck: baseDeck,
+          filter: 'all',
+          index: existingIdx,
+        };
+      }
+      return {
+        deckSeed,
+        deck: [resolved, ...baseDeck],
+        filter: 'all',
+        index: 0,
+      };
+    }
   }
-  return copy;
+
+  return {
+    deckSeed,
+    deck: baseDeck,
+    filter: parsed.deck ?? 'all',
+    index: 0,
+  };
+}
+
+async function copyText(text: string): Promise<void> {
+  try {
+    await navigator.clipboard?.writeText(text);
+  } catch {
+    // Ignore clipboard restrictions in non-HTTPS / headless environments
+  }
 }
 
 export function App() {
-  const [deck, setDeck] = useState<PuzzleCard[]>(() => buildInitialDeck());
-  const [filter, setFilter] = useState<DeckFilter>('all');
-  const [index, setIndex] = useState(0);
+  const [initial] = useState<InitialSession>(initSession);
+  const [deckSeed, setDeckSeed] = useState<number>(initial.deckSeed);
+  const [deck, setDeck] = useState<PuzzleCard[]>(initial.deck);
+  const [filter, setFilter] = useState<DeckFilter>(initial.filter);
+  const [index, setIndex] = useState<number>(initial.index);
   const [showScrap, setShowScrap] = useState(true);
+  const [cardLinkCopied, setCardLinkCopied] = useState(false);
+  const [setLinkCopied, setSetLinkCopied] = useState(false);
   const { savedIds, toggleSaved, markSeen, isSaved } = useReviewStore();
 
   const visibleCards = useMemo(() => {
@@ -48,8 +102,13 @@ export function App() {
   };
 
   const handleShuffle = () => {
-    setDeck((prev) => shuffleList(prev));
+    const nextSeed = randomSeed();
+    setDeckSeed(nextSeed);
+    setDeck(buildInitialDeck(nextSeed));
     setIndex(0);
+    if (window.location.search) {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
   };
 
   const handleFreshVariation = () => {
@@ -57,6 +116,28 @@ export function App() {
     const fresh = generateFreshVariation(currentCard);
     if (!fresh) return;
     setDeck((prev) => prev.map((c) => (c.id === currentCard.id ? fresh : c)));
+  };
+
+  const handleCopyCardLink = () => {
+    if (!currentCard) return;
+    const url = buildCardShareUrl(
+      `${window.location.origin}${window.location.pathname}`,
+      currentCard.id,
+    );
+    void copyText(url);
+    setCardLinkCopied(true);
+    window.setTimeout(() => setCardLinkCopied(false), 1600);
+  };
+
+  const handleCopySetLink = () => {
+    const url = buildSetShareUrl(
+      `${window.location.origin}${window.location.pathname}`,
+      deckSeed,
+      filter,
+    );
+    void copyText(url);
+    setSetLinkCopied(true);
+    window.setTimeout(() => setSetLinkCopied(false), 1600);
   };
 
   const cardPosition =
@@ -81,6 +162,8 @@ export function App() {
                 card={currentCard}
                 saved={isSaved(currentCard.id)}
                 onToggleSaved={() => toggleSaved(currentCard.id)}
+                onCopyCardLink={handleCopyCardLink}
+                linkCopied={cardLinkCopied}
                 onFlipReveal={() => markSeen(currentCard.id)}
                 onNextCard={handleNext}
                 onFreshVariation={
@@ -104,6 +187,14 @@ export function App() {
                     onClick={handleShuffle}
                   >
                     Shuffle Deck
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.controlBtn}
+                    onClick={handleCopySetLink}
+                    title={`Copy shareable link for seeded set #${deckSeed}`}
+                  >
+                    {setLinkCopied ? 'Set Link Copied!' : `Share Set #${deckSeed}`}
                   </button>
                   <button
                     type="button"

@@ -44,6 +44,12 @@
   font-weight: 500;
 }
 
+.metaActions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .saveBtn {
   border: 1px solid var(--border-hairline);
   background: transparent;

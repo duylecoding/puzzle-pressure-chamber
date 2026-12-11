@@ -14,6 +14,8 @@ interface CardFrontProps {
   onFlip: () => void;
   saved: boolean;
   onToggleSaved: () => void;
+  onCopyCardLink: () => void;
+  linkCopied: boolean;
 }
 
 export function CardFront({
@@ -27,19 +29,26 @@ export function CardFront({
   onFlip,
   saved,
   onToggleSaved,
+  onCopyCardLink,
+  linkCopied,
 }: CardFrontProps) {
   return (
     <div className={styles.face}>
       <div className={styles.cardMeta}>
         <span className={styles.topic}>{card.topic}</span>
-        <button
-          type="button"
-          className={`${styles.saveBtn} ${saved ? styles.savedActive : ''}`}
-          onClick={onToggleSaved}
-          aria-pressed={saved}
-        >
-          {saved ? '★ Saved' : '☆ Save'}
-        </button>
+        <div className={styles.metaActions}>
+          <button type="button" className={styles.saveBtn} onClick={onCopyCardLink}>
+            {linkCopied ? 'Copied!' : 'Copy Link'}
+          </button>
+          <button
+            type="button"
+            className={`${styles.saveBtn} ${saved ? styles.savedActive : ''}`}
+            onClick={onToggleSaved}
+            aria-pressed={saved}
+          >
+            {saved ? '★ Saved' : '☆ Save'}
+          </button>
+        </div>
       </div>
 
       <h2 className={styles.cardTitle}>{card.title}</h2>
