@@ -123,8 +123,8 @@ export function ScrapCanvas({ cardId }: ScrapCanvasProps) {
 
       <canvas
         ref={canvasRef}
-        width={420}
-        height={320}
+        width={600}
+        height={440}
         className={styles.canvas}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}

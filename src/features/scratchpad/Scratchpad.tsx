@@ -92,7 +92,7 @@ export function Scratchpad({ cardId }: ScratchpadProps) {
             value={currentNotes}
             onChange={(e) => updateNotes(e.target.value)}
             placeholder="Work out cases, counts, parity, or equations here..."
-            rows={11}
+            rows={16}
             aria-label="Scrap paper notes"
           />
         </div>
