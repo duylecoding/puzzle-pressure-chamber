@@ -14,24 +14,22 @@
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
-  align-items: start;
 }
 
 .deskWithScrap {
-  max-width: 1320px;
-  grid-template-columns: minmax(0, 1.12fr) minmax(440px, 0.95fr);
+  max-width: 720px;
 }
 
 .cardColumn {
   min-width: 0;
+  width: 100%;
 }
 
 .scrapColumn {
-  position: sticky;
-  top: 1.5rem;
+  width: 100%;
 }
 
 .deckControls {
@@ -102,17 +100,6 @@
   border-radius: var(--radius-md);
   padding: 0.55rem 1.15rem;
   font-size: 0.9rem;
-}
-
-@media (max-width: 1020px) {
-  .deskWithScrap {
-    max-width: 720px;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .scrapColumn {
-    position: static;
-  }
 }
 
 @media (max-width: 560px) {
